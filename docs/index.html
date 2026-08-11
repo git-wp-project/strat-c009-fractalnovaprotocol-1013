@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FractalNova 协议 | 专业量化参与框架</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Noto Sans SC', 'Inter', system-ui, sans-serif;
+            font-weight: 700;
+        }
+
+        .section-header {
+            font-size: 2.1rem;
+            line-height: 2.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .metric-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .logic-card {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .logic-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .parameter-table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .professional-shadow {
+            box-shadow: 0 10px 15px -3px rgb(30 58 95 / 0.1), 0 4px 6px -4px rgb(30 58 95 / 0.1);
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1E3A5F 0%, #0f172a 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-[#1E3A5F] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl font-semibold tracking-tighter text-[#1E3A5F]">FractalNova</span>
+                        <span class="font-display text-2xl font-semibold tracking-tighter text-emerald-600">协议</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-x-8 text-sm">
+                    <a href="#overview" class="hover:text-[#1E3A5F] transition-colors font-medium">概览</a>
+                    <a href="#logic" class="hover:text-[#1E3A5F] transition-colors font-medium">核心逻辑</a>
+                    <a href="#parameters" class="hover:text-[#1E3A5F] transition-colors font-medium">参数设置</a>
+                    <a href="#visuals" class="hover:text-[#1E3A5F] transition-colors font-medium">可视化指南</a>
+                    <a href="#implementation" class="hover:text-[#1E3A5F] transition-colors font-medium">实施指南</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <a href="#get-started" 
+                       class="px-5 py-2.5 bg-[#1E3A5F] hover:bg-[#0f172a] transition-all text-white text-sm font-semibold rounded-3xl flex items-center gap-x-2 shadow-sm">
+                        <i class="fa-solid fa-download mr-1.5"></i>
+                        <span>获取完整包</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-bg text-white">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-16 pb-20">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-3xl mb-6 border border-white/20">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span class="text-sm font-medium tracking-wider">另类量化框架 • 基于动态市场数据</span>
+                </div>
+                
+                <h1 class="font-display text-6xl md:text-7xl leading-[1.05] tracking-tighter font-semibold mb-6">
+                    FractalNova 协议
+                </h1>
+                <p class="max-w-2xl text-2xl text-white/90 tracking-tight mb-8">
+                    融合分形突破、短吻鳄趋势结构与多振荡器确认的另类动量对齐参与框架。
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#logic" 
+                       class="inline-flex items-center justify-center px-8 py-4 bg-white text-[#1E3A5F] hover:bg-slate-100 transition-all font-semibold rounded-3xl text-base shadow-xl hover:shadow-2xl">
+                        探索核心逻辑
+                    </a>
+                    <a href="#get-started" 
+                       class="inline-flex items-center justify-center px-8 py-4 border border-white/40 hover:bg-white/10 transition-all font-semibold rounded-3xl text-base">
+                        下载完整资源包
+                    </a>
+                </div>
+                
+                <div class="mt-10 flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="text-white/80">完整 MT4 &amp; MT5 代码</span>
+                    </div>
+                    <div class="flex items-center gap-x-2">
+                        <i class="fa-solid fa-check text-emerald-400"></i>
+                        <span class="text-white/80">风险感知仓位管理</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview -->
+    <div id="overview" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="max-w-3xl mb-12">
+            <div class="uppercase tracking-[3px] text-xs font-semibold text-emerald-600 mb-3">为什么选择此框架</div>
+            <h2 class="section-header text-slate-900">真正另类的市场参与方法</h2>
+            <p class="mt-4 text-lg text-slate-600">传统的均线交叉和RSI超买超卖信号已被广泛使用。FractalNova 以严谨的规则化方式运用比尔·威廉姆斯混沌理论工具，这种方法仍被大多数零售参与者低估。</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="metric-card bg-white p-7 rounded-3xl border border-slate-100 professional-shadow">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fa-solid fa-project-diagram text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-2">多层确认机制</h3>
+                <p class="text-slate-600">要求趋势结构（短吻鳄）、动量（AO）、加速度（AC）和价格行为（分形突破）同时对齐，大幅降低虚假信号。</p>
+            </div>
+            
+            <div class="metric-card bg-white p-7 rounded-3xl border border-slate-100 professional-shadow">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fa-solid fa-shield-halved text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-2">内置风险纪律</h3>
+                <p class="text-slate-600">每笔参与机会均按账户净值的1%精确风险控制。基于ATR的动态止损会根据当前波动率自动调整。</p>
+            </div>
+            
+            <div class="metric-card bg-white p-7 rounded-3xl border border-slate-100 professional-shadow">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center mb-5">
+                    <i class="fa-solid fa-sync text-2xl"></i>
+                </div>
+                <h3 class="font-semibold text-xl mb-2">自适应仓位管理</h3>
+                <p class="text-slate-600">可选的ATR追踪止损会随有利方向移动保护位，在保护利润的同时让收获继续扩大。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Logic -->
+    <div id="logic" class="bg-white border-y border-slate-100">
+        <div class="max-w-screen-2xl mx-auto px-8 py-16">
+            <div class="max-w-3xl mb-10">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-emerald-600 mb-3">详细规则</div>
+                <h2 class="section-header">核心逻辑与参与条件</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Long -->
+                <div class="logic-card bg-slate-50 border border-slate-200 rounded-3xl p-8">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="px-4 py-1.5 bg-emerald-600 text-white text-sm font-bold tracking-wider rounded-3xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            <span>看涨参与机会</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-100 text-emerald-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">1</div>
+                            <div>
+                                <div class="font-semibold">短吻鳄趋势对齐</div>
+                                <div class="text-sm text-slate-600 mt-0.5">嘴唇线(5,3) &gt; 牙齿线(8,5) &gt; 颚线(13,8)，收盘K线满足条件。建议三线均向上倾斜。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-100 text-emerald-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">2</div>
+                            <div>
+                                <div class="font-semibold">Awesome Oscillator 确认</div>
+                                <div class="text-sm text-slate-600 mt-0.5">AO(5,34) &gt; 0 且当前AO值大于前一根K线。柱状图在零轴上方上升。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-100 text-emerald-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">3</div>
+                            <div>
+                                <div class="font-semibold">Acceleration 为正</div>
+                                <div class="text-sm text-slate-600 mt-0.5">AC &gt; 0（动量在看涨方向加速）。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-emerald-100 text-emerald-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">4</div>
+                            <div>
+                                <div class="font-semibold">看涨分形突破</div>
+                                <div class="text-sm text-slate-600 mt-0.5">价格收盘突破最近确认的看涨分形高点（5根K线形态）。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Short -->
+                <div class="logic-card bg-slate-50 border border-slate-200 rounded-3xl p-8">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="px-4 py-1.5 bg-rose-600 text-white text-sm font-bold tracking-wider rounded-3xl flex items-center gap-x-2">
+                            <i class="fa-solid fa-arrow-trend-down"></i>
+                            <span>看跌参与机会</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-5">
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-rose-100 text-rose-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">1</div>
+                            <div>
+                                <div class="font-semibold">短吻鳄趋势对齐</div>
+                                <div class="text-sm text-slate-600 mt-0.5">嘴唇线 &lt; 牙齿线 &lt; 颚线，三线向下倾斜优先。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-rose-100 text-rose-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">2</div>
+                            <div>
+                                <div class="font-semibold">Awesome Oscillator 确认</div>
+                                <div class="text-sm text-slate-600 mt-0.5">AO &lt; 0 且当前AO值小于前一根K线。柱状图在零轴下方下降。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-rose-100 text-rose-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">3</div>
+                            <div>
+                                <div class="font-semibold">Acceleration 为负</div>
+                                <div class="text-sm text-slate-600 mt-0.5">AC &lt; 0（动量在看跌方向加速）。</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="mt-1 w-6 h-6 rounded-xl bg-rose-100 text-rose-600 flex-shrink-0 flex items-center justify-center text-xs font-mono font-bold">4</div>
+                            <div>
+                                <div class="font-semibold">看跌分形突破</div>
+                                <div class="text-sm text-slate-600 mt-0.5">价格收盘跌破最近确认的看跌分形低点。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Risk -->
+            <div class="mt-8 bg-white border border-slate-200 rounded-3xl p-8">
+                <h3 class="font-semibold text-xl mb-5 flex items-center gap-x-3">
+                    <i class="fa-solid fa-shield-halved text-[#1E3A5F]"></i> 
+                    <span>风险管理与退出规则</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <div>
+                        <div class="font-semibold text-emerald-700 mb-1.5">初始止损</div>
+                        <p class="text-slate-600">看涨时入场价下方 ATR(14) × 1.5；看跌时上方相同距离。自动适应当前市场波动率。</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-emerald-700 mb-1.5">收获目标</div>
+                        <p class="text-slate-600">固定 2:1 盈亏比。可在 1R 处平掉一半仓位，剩余部分使用 ATR 追踪保护。</p>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-emerald-700 mb-1.5">仓位管理</div>
+                        <p class="text-slate-600">同一时间只持有一个方向的仓位。出现反向信号时自动平掉当前仓位。可选 ATR 追踪止损。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parameters -->
+    <div id="parameters" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="max-w-3xl mb-8">
+            <div class="uppercase tracking-[3px] text-xs font-semibold text-emerald-600 mb-3">配置参数</div>
+            <h2 class="section-header">推荐参数设置</h2>
+            <p class="text-slate-600 mt-2">以下参数在主要货币对和指数的 H1、M15 时间框架上表现出较好的稳健性。您可以通过回测进一步优化。</p>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+            <table class="w-full parameter-table">
+                <thead>
+                    <tr class="border-b border-slate-200">
+                        <th class="px-8 py-4 text-left font-semibold">参数</th>
+                        <th class="px-8 py-4 text-left font-semibold">数值</th>
+                        <th class="px-8 py-4 text-left font-semibold">说明</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                    <tr>
+                        <td class="px-8 py-4 font-medium">短吻鳄 颚/牙/唇</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">13/8/5（偏移 8/5/3）</td>
+                        <td class="px-8 py-4 text-slate-600">比尔·威廉姆斯经典设置。用于定义趋势方向与强度。</td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-4 font-medium">Awesome Oscillator</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">快线 5 / 慢线 34</td>
+                        <td class="px-8 py-4 text-slate-600">动量振荡器。零轴上方上升确认看涨加速。</td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-4 font-medium">Acceleration/Deceleration</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">标准（无用户参数）</td>
+                        <td class="px-8 py-4 text-slate-600">确认动量是否在增强或减弱。</td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-4 font-medium">ATR 周期 &amp; 止损乘数</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">14 / 1.5</td>
+                        <td class="px-8 py-4 text-slate-600">波动率自适应止损距离。</td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-4 font-medium">盈亏比</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">2.0</td>
+                        <td class="px-8 py-4 text-slate-600">固定收获目标相对于初始风险的比例。</td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-4 font-medium">每笔风险比例</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">1.0%</td>
+                        <td class="px-8 py-4 text-slate-600">单笔参与机会的最大账户风险。</td>
+                    </tr>
+                    <tr>
+                        <td class="px-8 py-4 font-medium">追踪止损（可选）</td>
+                        <td class="px-8 py-4 font-mono text-emerald-700">启用 / ATR × 1.0</td>
+                        <td class="px-8 py-4 text-slate-600">随有利方向移动止损以保护利润。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Visuals -->
+    <div id="visuals" class="bg-slate-900 text-white py-16">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-3xl mb-10">
+                <div class="uppercase tracking-[3px] text-xs font-semibold text-emerald-400 mb-3">可视化参考</div>
+                <h2 class="section-header text-white">信号判断与执行流程</h2>
+                <p class="text-white/70 mt-3 text-lg">清晰的可视化摘要，便于实时市场观察时快速参考。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div>
+                    <div class="flex items-center justify-between mb-4 px-1">
+                        <div>
+                            <span class="font-semibold text-lg">信号判断</span>
+                            <span class="ml-2 text-xs px-3 py-1 bg-white/10 rounded-3xl">中文版</span>
+                        </div>
+                        <span class="text-xs text-white/50">多头 / 空头条件</span>
+                    </div>
+                    <img src="signal-judgment-cn.jpg" alt="FractalNova 协议信号判断信息图" 
+                         class="w-full rounded-3xl border border-white/10 shadow-2xl">
+                </div>
+                
+                <div>
+                    <div class="flex items-center justify-between mb-4 px-1">
+                        <div>
+                            <span class="font-semibold text-lg">执行流程</span>
+                            <span class="ml-2 text-xs px-3 py-1 bg-white/10 rounded-3xl">中文版</span>
+                        </div>
+                        <span class="text-xs text-white/50">步骤流程</span>
+                    </div>
+                    <img src="execution-flow-cn.jpg" alt="FractalNova 协议执行流程信息图" 
+                         class="w-full rounded-3xl border border-white/10 shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implementation -->
+    <div id="implementation" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="max-w-3xl">
+            <div class="uppercase tracking-[3px] text-xs font-semibold text-emerald-600 mb-3">开始使用</div>
+            <h2 class="section-header">实施说明</h2>
+        </div>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white border border-slate-200 p-7 rounded-3xl">
+                <h4 class="font-semibold flex items-center gap-x-2 mb-4"><i class="fa-brands fa-meta text-[#1E3A5F]"></i> MetaTrader 4</h4>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600">
+                    <li>将 <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MT4_FractalNova_EA.mq4</span> 复制到 <span class="font-mono text-xs">MQL4/Experts/</span> 文件夹</li>
+                    <li>重启 MetaTrader 4 或刷新智能交易系统列表</li>
+                    <li>附加到主要货币对的 H1 或 M15 图表</li>
+                    <li>在“输入”选项卡中根据需要调整风险百分比和追踪设置</li>
+                    <li>启用“自动交易”并先在模拟账户上测试</li>
+                </ol>
+            </div>
+            
+            <div class="bg-white border border-slate-200 p-7 rounded-3xl">
+                <h4 class="font-semibold flex items-center gap-x-2 mb-4"><i class="fa-brands fa-meta text-[#1E3A5F]"></i> MetaTrader 5</h4>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-slate-600">
+                    <li>将 <span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">MT5_FractalNova_EA.mq5</span> 复制到 <span class="font-mono text-xs">MQL5/Experts/</span> 文件夹</li>
+                    <li>在 MetaEditor 中编译（F7）或重启终端</li>
+                    <li>将 EA 拖拽到目标图表（推荐 H1/M15）</li>
+                    <li>配置输入参数 — 尤其是 RiskPercent 和 EnableTrailing</li>
+                    <li>先在策略测试器中运行，再在模拟账户实盘测试</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="mt-6 p-5 bg-emerald-50 border border-emerald-200 rounded-3xl text-sm flex gap-3">
+            <i class="fa-solid fa-info-circle text-emerald-600 mt-0.5"></i>
+            <div class="text-emerald-800">
+                <span class="font-semibold">建议：</span> 先使用默认参数在模拟账户上运行至少 4–6 周，覆盖不同市场环境（趋势、震荡、高波动）。之后再考虑小资金实盘 allocation。
+            </div>
+        </div>
+    </div>
+
+    <!-- Get Started -->
+    <div id="get-started" class="bg-[#1E3A5F] text-white">
+        <div class="max-w-screen-2xl mx-auto px-8 py-16">
+            <div class="max-w-2xl">
+                <h2 class="font-display text-4xl tracking-tighter font-semibold mb-4">准备好探索 FractalNova 协议了吗？</h2>
+                <p class="text-white/80 text-lg mb-8">完整专业资源包包含即用型 MT4 &amp; MT5 智能交易系统、高质量可视化参考以及本详细指南页面。</p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <div class="bg-white/10 hover:bg-white/15 transition-colors border border-white/30 px-6 py-3.5 rounded-3xl text-sm font-medium flex items-center gap-x-3 cursor-pointer" onclick="alert('实际部署中此按钮将触发您收到的压缩包下载。')">
+                        <i class="fa-solid fa-file-zip text-xl"></i>
+                        <span>下载完整资源包 (ZIP)</span>
+                    </div>
+                    
+                    <a href="Xiaohongshu_Chinese_Copy.txt" download 
+                       class="border border-white/30 hover:bg-white/10 transition-colors px-6 py-3.5 rounded-3xl text-sm font-medium flex items-center gap-x-3">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>下载小红书中文文案</span>
+                    </a>
+                </div>
+                
+                <p class="text-xs text-white/50 mt-8">所有材料仅供教育与研究用途。过往表现并不代表未来结果。请始终践行负责任的风险管理。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white/70 text-xs py-8">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-y-4 items-center">
+                <div>
+                    © 2026 FractalNova 协议 • 由高级量化模型生成 • 仅供教育使用
+                </div>
+                <div class="max-w-md text-right">
+                    <strong class="text-white/80">风险提示：</strong> 金融市场参与涉及重大损失风险，并非适合所有投资者。过往结果不代表未来表现。本材料仅供教育目的，不构成投资建议。
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function initializeTailwind() {
+            // Tailwind ready
+        }
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+        
+        window.onload = function() {
+            initializeTailwind();
+        }
+    </script>
+</body>
+</html>
